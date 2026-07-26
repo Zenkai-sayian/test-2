@@ -31,7 +31,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"OVERCHANGED",
   "resources":[
@@ -70,8 +70,10 @@
     {"id":{"name":"peak","path":"sounds/peak/peak.yy",},},
     {"id":{"name":"snd_hurt1","path":"sounds/snd_hurt1/snd_hurt1.yy",},},
     {"id":{"name":"snd_select","path":"sounds/snd_select/snd_select.yy",},},
+    {"id":{"name":"snd_splat","path":"sounds/snd_splat/snd_splat.yy",},},
     {"id":{"name":"snd_squeak","path":"sounds/snd_squeak/snd_squeak.yy",},},
     {"id":{"name":"snd_surprise","path":"sounds/snd_surprise/snd_surprise.yy",},},
+    {"id":{"name":"snd_txt","path":"sounds/snd_txt/snd_txt.yy",},},
     {"id":{"name":"snd_txt2","path":"sounds/snd_txt2/snd_txt2.yy",},},
     {"id":{"name":"cornwall","path":"sprites/cornwall/cornwall.yy",},},
     {"id":{"name":"fixing_the_letters_on_the_undertale_font_with_this_random_pic_i_found_on_google","path":"sprites/fixing_the_letters_on_the_undertale_font_with_this_random_pic_i_found_on_google/fixing_the_letters_on_the_undertale_font_with_this_random_pic_i_found_on_google.yy",},},
