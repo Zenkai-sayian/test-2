@@ -1,3 +1,4 @@
+setstring = "* " + string(setstring);
 xdist = 0
 ydist = 0
 trueord = 0

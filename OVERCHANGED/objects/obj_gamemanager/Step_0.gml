@@ -13,3 +13,5 @@ if keyboard_check_pressed(global.LANCER)
 {
 	audio_play_sound(snd_splat,10,false)
 }
+
+global.play_frames++;

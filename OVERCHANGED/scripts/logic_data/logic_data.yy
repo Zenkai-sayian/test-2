@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"logic_data",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"logic_data",
+  "parent":{
+    "name":"SCRIPTS",
+    "path":"folders/SCRIPTS.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

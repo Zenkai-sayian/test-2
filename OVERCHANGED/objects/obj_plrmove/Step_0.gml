@@ -1,113 +1,89 @@
-event_inherited()
-//print([x,y])
+event_inherited();
 
-//movement
-var movex = (keyboard_check(global.RIGHT) - keyboard_check(global.LEFT)) * spd * enablemovement
-var movey =	(keyboard_check(global.DOWN) - keyboard_check(global.UP)) * spd * enablemovement
+var h_input = keyboard_check(global.RIGHT) - keyboard_check(global.LEFT);
+var v_input = keyboard_check(global.DOWN) - keyboard_check(global.UP);
 
-//print([game_get_speed(gamespeed_fps)])
+var movex = h_input * spd * enablemovement;
+var movey = v_input * spd * enablemovement;
 
-for (var i = 0; i < array_length(global.collideables); i++)
-{
-	if place_meeting(x + movex, y, global.collideables[i])
-	{
-		movex = 0
-	}
-	if place_meeting(x, y + movey, global.collideables[i])
-	{
-		movey = 0
-	}
+for (var i = 0; i < array_length(global.collideables); i++) {
+	if (place_meeting(x + movex, y, global.collideables[i])) movex = 0;
+	if (place_meeting(x, y + movey, global.collideables[i])) movey = 0;
 }
 
-x += movex
-y += movey
+x += movex;
+y += movey;
 
-if actor != noone and instance_exists(actor) and enablemovement = true
-{
+if (actor != noone && instance_exists(actor)) {
+	actor.x = x;
+	actor.y = y;
+	actor.depth = -y;
 	
-	//sets animation speed if idle
-	if movex = 0 and movey = 0
-	{
-		actor.image_index = 0.99
-		actor.image_speed = 0
-	}
-	else
-	{
-		actor.image_speed = 1
-		steps--
-	}
-	
-	//sets sprite
-	if keyboard_check(global.UP)
-	{
-		actor.sprite_index = spr_krisup
-		state = 1
-	}
-	else if keyboard_check(global.DOWN)
-	{
-		actor.sprite_index = spr_krisdown
-		state = 0
-	}
-	else if keyboard_check(global.RIGHT)
-	{
-		actor.sprite_index = spr_krisright
-		state = 2
-	}
-	else if keyboard_check(global.LEFT)
-	{
-		actor.sprite_index = spr_krisleft
-		state = 3
-	}
-	
-}
+	if (enablemovement) {
+		if (h_input == 0 && v_input == 0) {
+			actor.image_index = 3; 
+			actor.image_speed = 0;
+		} else {
+			if (actor.image_speed == 0) actor.image_index = 0;
+			actor.image_speed = 1;
+			
 
-
-var deff = function()
-{
-	
-	if keyboard_check_pressed(global.CONFIRM)
-	{
-		//print([instance_nearest(x,y,obj_npc).dialogue[0]])
-		newcutscene()
+			
+			if (keyboard_check(global.UP)) { actor.sprite_index = spr_krisup; state = 1; }
+			else if (keyboard_check(global.DOWN)) { actor.sprite_index = spr_krisdown; state = 0; }
+			else if (keyboard_check(global.RIGHT)) { actor.sprite_index = spr_krisright; state = 2; }
+			else if (keyboard_check(global.LEFT)) { actor.sprite_index = spr_krisleft; state = 3; }
+		}
 	}
 }
 
-switch state 
-{
-	case 0:
-		if place_meeting(x, y + space, obj_npc)
-		{
-			deff()
-		}
-	case 1:
-		if place_meeting(x, y - space, obj_npc)
-		{
-			deff()
-		}
-	case 2:
-		if place_meeting(x + space, y, obj_npc)
-		{
-			deff()
-		}
-	case 3:
-		if place_meeting(x - space, y, obj_npc)
-		{
-			deff()
-		}
+if (keyboard_check_pressed(global.CONFIRM) && enablemovement) {
+    var dist = 16; 
+    var cx = x;
+    var cy = y - 10; 
+    
+    if (state == 0) cy += dist;
+    else if (state == 1) cy -= dist;
+    else if (state == 2) cx += dist;
+    else if (state == 3) cx -= dist;
+    
+    var inst = instance_position(cx, cy, obj_interactable);
+    
+    if (inst == noone) inst = instance_place(x, y + (state==0?dist:(state==1?-dist:0)), obj_interactable);
+    if (inst == noone) inst = instance_place(x + (state==2?dist:(state==3?-dist:0)), y, obj_interactable);
+    
+
+    
+    if (inst != noone) {
+        var has_func = variable_instance_exists(inst, "interact");
+        if (has_func) {
+            inst.interact();
+        }
+    }
 }
 
-if (steps <= 0 && !fight)
-{
-	enablemovement = false
-	popup = true
-	fight = true
-	steps = 300
-	actor.image_speed = 0
-	audio_play_sound(snd_surprise, 999, false)
-	alarm[0] = 20
+if (place_meeting(x, y, obj_plrmove)) {
+    global.spawn_x = target_x;
+    global.spawn_y = target_y;
+    room_goto(target_room);
 }
 
-if (keyboard_check_pressed(vk_f1) && debug_mode)
-{
-	show_debug_overlay(!is_debug_overlay_open())
+if (steps <= 0 && !fight) {
+	enablemovement = false;
+	popup = true;
+	fight = true;
+	steps = 300;
+	if (instance_exists(actor)) actor.image_speed = 0;
+	audio_play_sound(snd_surprise, 999, false);
+	alarm[0] = 20;
+}
+
+if (keyboard_check_pressed(vk_f1) && debug_mode) {
+	show_debug_overlay(!is_debug_overlay_open());
+}
+
+if (keyboard_check_pressed(global.MENU) && enablemovement && !instance_exists(obj_menu)) {
+	enablemovement = false;
+	if (instance_exists(actor)) actor.image_speed = 0;
+	instance_create_depth(0, 0, -9999, obj_menu);
 }

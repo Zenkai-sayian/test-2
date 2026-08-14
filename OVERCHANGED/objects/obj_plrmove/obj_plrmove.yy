@@ -36,10 +36,13 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_hitbox",
+    "path":"sprites/spr_hitbox/spr_hitbox.yy",
+  },
   "spriteMaskId":{
-    "name":"hbx_plr",
-    "path":"sprites/hbx_plr/hbx_plr.yy",
+    "name":"spr_hitbox",
+    "path":"sprites/spr_hitbox/spr_hitbox.yy",
   },
   "visible":true,
 }
