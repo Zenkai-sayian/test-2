@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"mus_temp",
+  "%Name":"mus_temp_ruins",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":76.16882,
+  "duration":92.316734,
   "exportDir":"",
-  "name":"mus_temp",
+  "name":"mus_temp_ruins",
   "parent":{
     "name":"music",
     "path":"folders/SOUNDS/music.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mus_temp.mp3",
+  "soundFile":"mus_temp_ruins.mp3",
   "volume":1.0,
 }

@@ -1,4 +1,9 @@
-room_persistent = false;
+if (instance_number(obj_plrmove) > 1) {
+    instance_destroy();
+    exit;
+}
+
+persistent = true;
 
 spd = 2;
 space = 5;
@@ -12,17 +17,6 @@ enableactorspritemovement = true;
 steps = 100;
 
 actor = instance_create_depth(x, y, depth, obj_actor, {
-	sprite_index : spr_krisdown,
-	persistent : true
+    sprite_index : spr_krisdown,
+    persistent : true
 });
-
-if (variable_global_exists("spawn_x")) {
-    x = global.spawn_x;
-    y = global.spawn_y;
-    
-    if (instance_exists(actor)) {
-        actor.x = x;
-        actor.y = y;
-        actor.depth = -y;
-    }
-}

@@ -27,8 +27,6 @@ if (actor != noone && instance_exists(actor)) {
 			if (actor.image_speed == 0) actor.image_index = 0;
 			actor.image_speed = 1;
 			
-
-			
 			if (keyboard_check(global.UP)) { actor.sprite_index = spr_krisup; state = 1; }
 			else if (keyboard_check(global.DOWN)) { actor.sprite_index = spr_krisdown; state = 0; }
 			else if (keyboard_check(global.RIGHT)) { actor.sprite_index = spr_krisright; state = 2; }
@@ -52,8 +50,6 @@ if (keyboard_check_pressed(global.CONFIRM) && enablemovement) {
     if (inst == noone) inst = instance_place(x, y + (state==0?dist:(state==1?-dist:0)), obj_interactable);
     if (inst == noone) inst = instance_place(x + (state==2?dist:(state==3?-dist:0)), y, obj_interactable);
     
-
-    
     if (inst != noone) {
         var has_func = variable_instance_exists(inst, "interact");
         if (has_func) {
@@ -62,10 +58,16 @@ if (keyboard_check_pressed(global.CONFIRM) && enablemovement) {
     }
 }
 
-if (place_meeting(x, y, obj_plrmove)) {
-    global.spawn_x = target_x;
-    global.spawn_y = target_y;
-    room_goto(target_room);
+var _trans = instance_place(x, y, obj_room_transition);
+
+if (_trans != noone && !instance_exists(obj_fade)) {
+    enablemovement = false;
+    var _fade = instance_create_depth(0, 0, -999, obj_fade, {
+        target_room : _trans.target_room,
+        set_x : _trans.set_x,
+        set_y : _trans.set_y
+    });
+    _fade.persistent = true;
 }
 
 if (steps <= 0 && !fight) {
