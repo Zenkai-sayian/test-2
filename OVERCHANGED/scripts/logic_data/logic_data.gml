@@ -22,8 +22,8 @@ function get_item_info(item_name) {
 
 function get_call_text(call_index) {
 	switch (call_index) {
-		case 0: return "* I am a green pirate!";
-		case 1: return "* -_-";
+		case 0: return "I AM A GREEN PIRATE";
+		case 1: return "* You get the feeling that calling yourself wasn't the smartest idea.";
 		default: return "...";
 	}
 }

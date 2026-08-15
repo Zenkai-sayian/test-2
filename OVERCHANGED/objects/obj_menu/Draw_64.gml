@@ -87,7 +87,10 @@ if (menu_state > 0) {
 				draw_text(134, 26, "Ringing...");
 			} else {
 				var sub_str = string_copy(call_text, 1, call_char_index);
+				
+				if (cell_select == 0) draw_set_font(fnt_wingdings);
 				draw_text_ext(134, 26, sub_str, 16, 150);
+				if (cell_select == 0) draw_set_font(global.font);
 			}
 		}
 	}
