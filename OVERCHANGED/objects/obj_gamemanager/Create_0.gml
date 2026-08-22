@@ -1,5 +1,5 @@
 audio_play_sound(mus_temp_ruins,10,true)
-global.song = mus_temp_snowdin
+global.song = mus_temp_ruins
 
 display_set_gui_size(320, 240)
 

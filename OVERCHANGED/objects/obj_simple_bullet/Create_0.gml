@@ -1,4 +1,10 @@
-mydir = point_direction(x, y, obj_heart.x, obj_heart.y)
-my_enemy = -1
-speed = 3
-direction = mydir
+mydir = 0;
+my_enemy = -1;
+speed = 0;
+direction = 0;
+damage = 3;
+radius = 4;
+bounces = 0;
+timer = 0;
+mode = 0;
+spd = 0;

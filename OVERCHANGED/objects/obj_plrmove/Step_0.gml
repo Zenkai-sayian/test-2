@@ -13,7 +13,9 @@ for (var i = 0; i < array_length(global.collideables); i++) {
 
 x += movex;
 y += movey;
-
+if (enablemovement && (movex != 0 || movey != 0)) {
+    steps -= 1;
+}
 if (actor != noone && instance_exists(actor)) {
 	actor.x = x;
 	actor.y = y;
@@ -36,25 +38,18 @@ if (actor != noone && instance_exists(actor)) {
 }
 
 if (keyboard_check_pressed(global.CONFIRM) && enablemovement) {
-    var dist = 16; 
-    var cx = x;
-    var cy = y - 10; 
+    var dist = 12;
+    var x1 = bbox_left, y1 = bbox_top, x2 = bbox_right, y2 = bbox_bottom;
     
-    if (state == 0) cy += dist;
-    else if (state == 1) cy -= dist;
-    else if (state == 2) cx += dist;
-    else if (state == 3) cx -= dist;
+    if (state == 0) { y1 = bbox_bottom; y2 = bbox_bottom + dist; }
+    else if (state == 1) { y1 = bbox_top - dist; y2 = bbox_top; }
+    else if (state == 2) { x1 = bbox_right; x2 = bbox_right + dist; }
+    else if (state == 3) { x1 = bbox_left - dist; x2 = bbox_left; }
     
-    var inst = instance_position(cx, cy, obj_interactable);
+    var inst = collision_rectangle(x1, y1, x2, y2, obj_interactable, false, true);
     
-    if (inst == noone) inst = instance_place(x, y + (state==0?dist:(state==1?-dist:0)), obj_interactable);
-    if (inst == noone) inst = instance_place(x + (state==2?dist:(state==3?-dist:0)), y, obj_interactable);
-    
-    if (inst != noone) {
-        var has_func = variable_instance_exists(inst, "interact");
-        if (has_func) {
-            inst.interact();
-        }
+    if (inst != noone && variable_instance_exists(inst, "interact")) {
+        inst.interact();
     }
 }
 

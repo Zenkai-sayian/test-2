@@ -3,16 +3,16 @@
 #macro ITEM_BT  2
 #macro MERCY_BT 3
 
-enum FightState
-{
-	INTRO         = 0,
-	PLAYER_MENU   = 1,
-	TARGET_SELECT = 2,
-	ACT_SELECT    = 3,
-	ITEM_SELECT   = 4,
-	MERCY_SELECT  = 5,
-	ENEMY_ATTACK  = 6,
-	PLAYER_WON    = 7
+enum FightState {
+    INTRO,
+    PLAYER_MENU,
+    TARGET_SELECT,
+    ITEM_SELECT,
+    ACT_SELECT,
+    ACT_TEXT,
+    MERCY_SELECT,
+    ENEMY_ATTACK,
+    PLAYER_WON
 }
 
 global.encounters = 

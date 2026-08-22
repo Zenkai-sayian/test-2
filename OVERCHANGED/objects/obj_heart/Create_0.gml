@@ -1,9 +1,12 @@
-actor = instance_create_depth(x, y, depth, obj_actor,
-{
-	sprite_index : spr_heart,
-	depth : -500
-})
-
-spd = 2
-enablemovement = false
-iframes = 0
+sprite_index = spr_heart;
+image_speed = 0;
+image_xscale = 1;
+image_yscale = 1;
+image_alpha = 1;
+iframes = 0;
+depth = -9999;
+spd = 2;
+enablemovement = false;
+is_dead = false;
+death_timer = 0;
+shards = [];
